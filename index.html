@@ -71,6 +71,14 @@ fbq('track', 'PageView');
     padding:16px;border-radius:14px;box-shadow:0 6px 18px rgba(21,98,207,.35);transition:opacity .2s}
   .float-cta.hide{opacity:0;pointer-events:none}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18610664034"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18610664034');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -231,6 +239,7 @@ form.addEventListener('submit', async ev => {
   try {
     await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
     if (window.fbq) fbq('track', 'Lead', { content_name: '상담신청', content_category: v('cameras') });
+    if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18610664034/tkmnCKDQocQdEOLkoKpF' });
     form.style.display = 'none';
     document.getElementById('done').style.display = 'block';
     document.getElementById('apply').scrollIntoView({behavior:'smooth'});
