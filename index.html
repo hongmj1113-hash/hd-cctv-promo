@@ -36,7 +36,7 @@ fbq('track', 'PageView');
   header h1{font-size:clamp(16px,4.4vw,22px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top-btn{flex:none;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
   .hero img{display:block;width:100%;height:auto}
-  .form-sec{background:var(--form-bg);padding:36px 16px 44px}
+  .form-sec{background:var(--form-bg);padding:36px 16px 44px;scroll-margin-top:64px}
   .form-sec h2{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;letter-spacing:-.02em}
   .form-sec .sub{text-align:center;color:#555;font-size:14px;margin-bottom:24px}
   form{max-width:680px;margin:0 auto}
@@ -75,11 +75,12 @@ fbq('track', 'PageView');
 <div class="wrap">
   <header>
     <h1>현대 CCTV 프로모션 비밀링크</h1>
-    <a class="top-btn" href="#apply">상담신청하기</a>
+    <span style="display:flex;gap:8px;flex:none"><a class="top-btn" style="background:#fff;color:var(--blue);border:1.5px solid var(--blue)" href="tel:1522-1201">☎ 1522-1201</a><a class="top-btn" href="#apply">상담신청하기</a></span>
   </header>
 
   <section class="hero">
     <img src="img/01.gif" width="1080" height="1620" alt="현대 CCTV 프로모션 - CCTV 4대 월 4만원">
+    <div style="text-align:center;padding:14px 16px;font-weight:800;font-size:17px;color:var(--blue)">CCTV 4대 월 4만원 · 36개월 이후 월요금 0원</div>
     <img src="img/02.jpg" width="1200" height="1800" alt="현대 CCTV 혜택 안내" loading="lazy">
     <img src="img/03.jpg" width="1200" height="1800" alt="현대 CCTV 요금 안내" loading="lazy">
     <img src="img/04.jpg" width="1200" height="1800" alt="현대 CCTV 제휴카드 할인" loading="lazy">
@@ -155,6 +156,7 @@ fbq('track', 'PageView');
     업체명: 경기정보통신<br>
     브랜드명: 현대 CCTV<br>
     사업자등록번호: 509-02-65009<br>
+    상담전화: <a href="tel:1522-1201" style="color:var(--blue);font-weight:700">1522-1201</a><br>
     E-mail: cube2025@naver.com
   </footer>
 </div>
