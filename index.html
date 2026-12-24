@@ -22,17 +22,6 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1515922887012933&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
 
-<!-- TikTok Pixel Code -->
-<script>
-!function (w, d, t) {
-  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
-)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-  ttq.load('DA6FV6JC77U6BFBCRFN0');
-  ttq.page();
-}(window, document, 'ttq');
-</script>
-<!-- End TikTok Pixel Code -->
-
 <style>
   :root{
     --blue:#1562CF; --purple:#9D59EB; --purple-d:#8443d6;
@@ -188,7 +177,18 @@ UTM_KEYS.forEach(k => {
   utm[k] = v;
 });
 if (!utm.utm_source && qs.get('fbclid')) utm.utm_source = 'facebook';
+
+// 틱톡 픽셀: 틱톡 광고로 들어온 방문에서만 로드 (메타, 구글 방문에는 영향 없음)
 if (!utm.utm_source && qs.get('ttclid')) utm.utm_source = 'tiktok';
+if (utm.utm_source === 'tiktok') {
+  try {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('DA6FV6JC77U6BFBCRFN0');
+      ttq.page();
+    }(window, document, 'ttq');
+  } catch (e) {}
+}
 
 // 메타 fbc 값: _fbc 쿠키 우선, 없으면 주소의 fbclid로 생성
 function getFbc() {
@@ -242,8 +242,7 @@ form.addEventListener('submit', async ev => {
   try {
     await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
     if (window.fbq) fbq('track', 'Lead', { content_name: '상담신청', content_category: v('cameras') });
-    // 틱톡 광고 최적화 이벤트 ON_WEB_REGISTER = CompleteRegistration
-    if (window.ttq) ttq.track('CompleteRegistration');
+    try { if (window.ttq) ttq.track('CompleteRegistration'); } catch (e) {}
     form.style.display = 'none';
     document.getElementById('done').style.display = 'block';
     document.getElementById('apply').scrollIntoView({behavior:'smooth'});
