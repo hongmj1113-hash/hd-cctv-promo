@@ -81,11 +81,7 @@ fbq('track', 'PageView');
   <section class="hero">
     <img src="img/01.gif" width="1080" height="1620" alt="현대 CCTV 프로모션 - CCTV 4대 월 4만원">
     <div style="text-align:center;padding:14px 16px;font-weight:800;font-size:17px;color:var(--blue)">CCTV 4대 월 4만원 · 36개월 이후 월요금 0원</div>
-    <img src="img/02.jpg" width="1200" height="1800" alt="현대 CCTV 혜택 안내" loading="lazy">
-    <img src="img/03.jpg" width="1200" height="1800" alt="현대 CCTV 요금 안내" loading="lazy">
-    <img src="img/04.jpg" width="1200" height="1800" alt="현대 CCTV 제휴카드 할인" loading="lazy">
-    <img src="img/05.jpg" width="1200" height="1800" alt="현대 CCTV 설치 안내" loading="lazy">
-    <img src="img/06.jpg" width="1200" height="1800" alt="현대 CCTV A/S 안내" loading="lazy">
+    <img src="img/02.jpg" width="1080" height="1620" alt="현대 CCTV 혜택 안내" loading="lazy">
   </section>
 
   <section class="form-sec" id="apply">
@@ -152,6 +148,13 @@ fbq('track', 'PageView');
     </div>
   </section>
 
+  <section class="hero">
+    <img src="img/03.jpg" width="1080" height="1620" alt="현대 CCTV 요금 안내" loading="lazy">
+    <img src="img/04.jpg" width="1080" height="1620" alt="현대 CCTV 제휴카드 할인" loading="lazy">
+    <img src="img/05.jpg" width="1080" height="1620" alt="현대 CCTV 설치 안내" loading="lazy">
+    <img src="img/06.jpg" width="1080" height="1620" alt="현대 CCTV A/S 안내" loading="lazy">
+  </section>
+
   <footer>
     업체명: 경기정보통신<br>
     브랜드명: 현대 CCTV<br>
@@ -211,6 +214,16 @@ function getFbc() {
 const cta = document.getElementById('floatCta');
 new IntersectionObserver(([e]) => cta.classList.toggle('hide', e.isIntersecting), {threshold: .1})
   .observe(document.getElementById('apply'));
+
+// 이탈 구간 측정: 폼 도달 → 입력 시작 → 전화 클릭 (Lead 최적화에는 영향 없음)
+const track = (type, name, data) => { if (window.fbq) fbq(type, name, data); };
+const formSeen = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) { track('trackCustom', 'FormView'); formSeen.disconnect(); }
+}, {threshold: .1});
+formSeen.observe(document.getElementById('leadForm'));
+document.getElementById('leadForm').addEventListener('focusin', () => track('trackCustom', 'FormStart'), {once: true});
+document.querySelectorAll('a[href^="tel:"]').forEach(a =>
+  a.addEventListener('click', () => track('track', 'Contact', { content_name: '전화상담' })));
 
 const form = document.getElementById('leadForm');
 form.addEventListener('submit', async ev => {
