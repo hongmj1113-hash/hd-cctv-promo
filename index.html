@@ -223,24 +223,36 @@ document.querySelectorAll('a[href^="tel:"]').forEach(a =>
   a.addEventListener('click', () => track('track', 'Contact', { content_name: '전화상담' })));
 
 const form = document.getElementById('leadForm');
+const v = id => document.getElementById(id).value.trim();
+const phoneValue = () => `${v('p1')}-${v('p2')}-${v('p3')}`;
+const checkFields = () => ({
+  name: v('name').length >= 2,
+  phone: /^\d{3}-\d{3,4}-\d{4}$/.test(phoneValue()),
+  cameras: !!v('cameras'),
+  region: v('region').length >= 2,
+  agree: document.getElementById('agree').checked
+});
+
+// 칸별 이탈 측정: 칸을 제대로 채우면 이벤트 이름만 페이지당 1번 보낸다. 입력 내용은 보내지 않는다.
+const STEP_EVENTS = { name: 'FormName', phone: 'FormPhone', cameras: 'FormCameras', region: 'FormRegion', agree: 'FormAgree' };
+const sent = new Set();
+const once = name => { if (!sent.has(name)) { sent.add(name); track('trackCustom', name); } };
+const trackSteps = () => Object.entries(checkFields()).forEach(([k, ok]) => { if (ok) once(STEP_EVENTS[k]); });
+form.addEventListener('input', trackSteps);
+form.addEventListener('change', trackSteps);
+
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const phone = `${v('p1')}-${v('p2')}-${v('p3')}`;
-  const checks = {
-    name: v('name').length >= 2,
-    phone: /^\d{3}-\d{3,4}-\d{4}$/.test(phone),
-    cameras: !!v('cameras'),
-    region: v('region').length >= 2,
-    agree: document.getElementById('agree').checked
-  };
+  const phone = phoneValue();
+  const checks = checkFields();
+  once('FormSubmitClick');
   let first = null;
   Object.entries(checks).forEach(([k, ok]) => {
     const f = form.querySelector(`[data-f="${k}"]`);
     f.classList.toggle('bad', !ok);
     if (!ok && !first) first = f;
   });
-  if (first) { first.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  if (first) { once('FormError_' + first.dataset.f); first.scrollIntoView({behavior:'smooth', block:'center'}); return; }
 
   const btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = '신청 중...';
